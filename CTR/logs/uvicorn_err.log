@@ -1,0 +1,59 @@
+INFO:     Started server process [27064]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+D:\AI-Projects\CTR\models\layers.py:31: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\ReduceOps.cpp:1839.)
+  x_norm = (x - x.mean(dim=0)) / torch.sqrt(x.var(dim=0) + self.eps)
+D:\AI-Projects\CTR\models\layers.py:31: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\ReduceOps.cpp:1839.)
+  x_norm = (x - x.mean(dim=0)) / torch.sqrt(x.var(dim=0) + self.eps)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 415, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\fastapi\applications.py", line 1138, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\fastapi\routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\fastapi\routing.py", line 107, in app
+    response = await f(request)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\fastapi\routing.py", line 460, in app
+    response = actual_response_class(content, **response_args)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\responses.py", line 189, in __init__
+    super().__init__(content, status_code, headers, media_type, background)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\responses.py", line 46, in __init__
+    self.body = self.render(content)
+  File "D:\AI-Projects\CTR\.venv\lib\site-packages\starlette\responses.py", line 192, in render
+    return json.dumps(
+  File "D:\python\lib\json\__init__.py", line 234, in dumps
+    return cls(
+  File "D:\python\lib\json\encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\python\lib\json\encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+ValueError: Out of range float values are not JSON compliant

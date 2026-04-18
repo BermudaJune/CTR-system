@@ -1,0 +1,42 @@
+data:
+  dataset: criteo
+  raw_path: ./data/raw
+  processed_path: ./data/processed
+  test_size: 0.1
+  val_size: 0.1
+  num_bins: 10
+  hash_dim: 1_000_000
+
+retrieval:
+  model_name: sentence-transformers/all-mpnet-base-v2
+  index_path: ./data/faiss_index
+  nlist: 256
+  nprobe: 16
+  m: 64
+  bits: 8
+  top_k: 50
+
+ranking:
+  embedding_dim: 16
+  deepfm:
+    dnn_hidden: [256, 128, 64]
+    dropout: 0.2
+  din:
+    attn_hidden: [64, 32]
+    dnn_hidden: [200, 80]
+    max_seq_len: 50
+
+train:
+  batch_size: 2048
+  epochs: 5
+  lr: 1e-3
+  weight_decay: 1e-5
+  num_workers: 4
+
+lora:
+  rank: 8
+  alpha: 32
+  dropout: 0.05
+
+fusion:
+  alpha: 0.5
